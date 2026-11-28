@@ -76,4 +76,4 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - New feature = new op (or new prop) in `model.js` + a `describe` case + CLI command + UI control. Keep ops
   deterministic: anything needing I/O (rasterizing, importing) is resolved in `materialize` before logging.
 - `GIMP-PARITY.md` tracks which GIMP features exist. Update it when adding one.
-- Tests: `npm test`.
+- Tests: `pnpm test`.

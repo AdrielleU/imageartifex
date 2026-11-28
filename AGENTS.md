@@ -13,7 +13,7 @@ Hand any agent this file plus the API description:
 ## Start
 
 ```bash
-npm install
+pnpm install
 node bin/artifex.js init myproject --width 1200 --height 800   # new project folder
 node bin/artifex.js -p myproject serve                        # editor + API on http://127.0.0.1:4747
 ```

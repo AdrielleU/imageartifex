@@ -31,7 +31,7 @@ and every change, by you or the AI, is recorded as a readable line of text.
 ## Quick start
 
 ```bash
-npm install
+pnpm install
 node bin/artifex.js init myproject --width 1200 --height 800
 node bin/artifex.js -p myproject serve          # open http://127.0.0.1:4747
 ```

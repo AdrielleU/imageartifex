@@ -11,10 +11,11 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@napi-rs/canvas": "^1.0.13",
-    "ag-psd": "^20.2.1"
+    "@napi-rs/canvas": "^1.2.1",
+    "ag-psd": "^34.2.3"
   },
   "bin": {
     "artifex": "bin/artifex.js"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }
