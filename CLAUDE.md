@@ -80,14 +80,14 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - `GIMP-PARITY.md` tracks which GIMP features exist. Update it when adding one.
 - Tests: `pnpm test`.
 
-## Standard compliance (development-standard Rev 3, checked 2026-12-05 by scripts-dev/linux/compliance-check.sh)
+## Standard compliance (development-standard Rev 4, checked 2026-12-05 by scripts-dev/linux/compliance-check.sh)
 <!-- [x] met · [~] partly · [ ] gap · [-] n/a · [?] check by hand. Edit notes on [?]/[-] lines; the script keeps them. -->
 - [x] 1.1 README.md says what the project is, who uses it, how to run it… — README present
 - [x] 1.2 CLAUDE.md holds the project's exact commands (setup, check,… — CLAUDE.md imports the standard
 - [~] 1.3 .gitignore excludes secrets (.env* except .env.example, keys,… — .gitignore lacks .env
 - [ ] 1.4 .env.example lists every environment variable with a one-line… — code reads env vars, no .env.example
 - [ ] 1.5 SECURITY.md says how to report a vulnerability, which versions… — no SECURITY.md
-- [ ] 1.6 security/ holds the project's security records — no security/ folder (THREAT-MODEL, DATA, EXCEPTIONS)
+- [x] 1.6 security/ holds the project's security records — security/ complete
 - [x] 1.7 Public repos carry a LICENSE — LICENSE present
 - [-] 1.8 Any repo with a Dockerfile has a .dockerignore excluding at… — no Dockerfile
 - [~] 1.9 Layout — code in src/, but tests in test/ not tests/
@@ -117,7 +117,7 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 3.6 GitHub secret scanning and push protection are turned on for… — check by hand
 - [?] 3.7 Each repo's env values per environment are kept as one… — check by hand
 - [?] 3.8 Secret stores are loaded from that note's file with… — check by hand
-- [ ] 4.1 Each project classifies its data in security/DATA.md — no security/DATA.md
+- [x] 4.1 Each project classifies its data in security/DATA.md — security/DATA.md present
 - [x] 4.2 PHI (Ravenswood billing) and PII never go into git, images,… — no data files in the repo
 - [x] 4.3 Test and sample data is synthetic — no data files in the repo
 - [ ] 4.4 .gitignore and .dockerignore exclude data file types (*.csv,… — data patterns (*.csv, …) missing in: .gitignore
@@ -149,7 +149,7 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [-] 7.2 Every push that changes the image builds it and scans it with… — no Dockerfile
 - [?] 7.3 An actively exploited (CISA KEV) finding blocks releases and is… — check by hand
 - [?] 7.4 Fixable critical findings are fixed within 7 days, fixable high… — check by hand
-- [ ] 7.5 An accepted finding goes into security/EXCEPTIONS.md and the… — no security/EXCEPTIONS.md
+- [x] 7.5 An accepted finding goes into security/EXCEPTIONS.md and the… — security/EXCEPTIONS.md present
 - [ ] 7.6 A weekly scheduled scan runs even without code changes, because… — no scheduled scan
 - [-] 7.7 Shell scripts pass shellcheck — no shell scripts
 - [?] 7.8 Web apps get an OWASP ZAP baseline scan against staging before… — check by hand
@@ -202,7 +202,7 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 14.7 Backups are encrypted before they leave the machine (restic,… — check by hand
 - [?] 14.8 Only approved algorithms — check by hand
 - [?] 14.11 Certificates renew automatically (ACME or the platform's… — check by hand
-- [ ] 14.12 Each project's security/DATA.md states, per data store, how it… — no security/DATA.md
+- [x] 14.12 Each project's security/DATA.md states, per data store, how it… — DATA.md states encryption at rest / transit / backup
 - [?] 15.1 Every person has their own accounts — check by hand
 - [?] 15.3 Access follows least privilege — check by hand
 - [?] 15.7 Service accounts and API tokens are scoped to one job and one… — check by hand
@@ -221,6 +221,17 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 18.4 Each project's README says who to contact and how to shut the… — check by hand
 - [ ] 19.1 Each production service states its RPO (data loss allowed) and… — README has no RPO/RTO
 - [?] 19.5 Each project's runbook says how to rebuild the service from… — check by hand
+- [?] 19.6 Each data store is backed up with its own engine's tools — check by hand
+- [?] 19.7 Cloud SQL (PostgreSQL) — check by hand
+- [?] 19.8 Self-hosted PostgreSQL (podman stacks) — check by hand
+- [?] 19.9 Cloudflare D1 (SQLite) — check by hand
+- [?] 19.10 SQLite files are backed up with sqlite3 DB ".backup FILE" or… — check by hand
+- [?] 19.11 Redis is backed up (RDB snapshot copied offsite) only when it… — check by hand
+- [?] 19.12 Object storage keeps deleted or overwritten objects at least 30… — check by hand
+- [?] 19.13 Search and vector indexes (Qdrant and similar) are either… — check by hand
+- [?] 19.14 Every backup is encrypted (14.7), kept by a written retention… — check by hand
+- [?] 19.15 Each store's restore is tested at least quarterly into a… — check by hand
+- [?] 19.16 security/DATA.md lists every data store with its backup method,… — check by hand
 - [?] 20.2 A new SaaS, API or AI service that would receive customer data… — check by hand
 - [?] 20.3 Each project lists its third-party services and the data each… — check by hand
 - [?] 21.4 Data retention and disposal follow a written schedule — check by hand
@@ -252,3 +263,4 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 22.27 Pull requests may get a preview deployment that uses… — check by hand
 - [?] 22.28 Workers is the wrong choice for work needing more than 128 MB… — check by hand
 - [-] (org) rules — met once for the company: development-standard/soc2/ORG-CONTROLS.md
+- Open risks (private register, development-standard/soc2/RISK-REGISTER.md; details: compliance-check.sh check): R-IMG-01 (High, due 2027-01-04), R-IMG-02 (High, due 2027-01-04), R-IMG-03 (Low, due 2027-06-03), R-IMG-04 (Medium, due 2027-03-05)
