@@ -98,7 +98,7 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [x] 1.14 One config file per tool, at its default name — one config per tool
 - [x] 1.15 No copies — no copies or duplicate files
 - [-] 1.16 Compose files — no compose files
-- [-] 1.17 Workflows use the standard names for their job — no workflows
+- [x] 1.17 Workflows use the standard names for their job — workflow names kebab-case
 - [?] 1.18 Scripts are named verb-noun (deploy-staging.sh,… — check by hand
 - [?] 2.1 main is always deployable, and every change reaches it through… — check by hand
 - [?] 2.2 Fetch and pull before starting work — check by hand
@@ -128,7 +128,7 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 5.2 A new release waits 7 days before adoption (broken releases are… — check by hand
 - [?] 5.3 Routine updates stay within the major version — check by hand
 - [?] 5.4 A transitive fix uses an override only when no parent update… — check by hand
-- [-] 5.5 GitHub Actions are pinned by full commit SHA with the version… — no workflows
+- [x] 5.5 GitHub Actions are pinned by full commit SHA with the version… — all actions pinned by SHA
 - [-] 5.6 Container base images are pinned by exact version and digest… — no Dockerfile
 - [x] 5.7 Tool versions are pinned in one place per project… — tool versions pinned
 - [x] 5.8 Known-bad versions are banned by name — no banned versions
@@ -145,7 +145,7 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [-] 6.7 Images are rebuilt at least weekly on a schedule — no Dockerfile
 - [-] 6.8 COPY names specific files or folders where practical, instead… — no Dockerfile
 - [-] 6.9 Containers stop cleanly on SIGTERM within 10 seconds. — no Dockerfile
-- [ ] 7.1 Every push runs the dependency audit — no dependency audit in CI
+- [x] 7.1 Every push runs the dependency audit — dependency audit in CI
 - [-] 7.2 Every push that changes the image builds it and scans it with… — no Dockerfile
 - [?] 7.3 An actively exploited (CISA KEV) finding blocks releases and is… — check by hand
 - [?] 7.4 Fixable critical findings are fixed within 7 days, fixable high… — check by hand
@@ -155,16 +155,16 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 7.8 Web apps get an OWASP ZAP baseline scan against staging before… — check by hand
 - [ ] 8.1 Each language has a formatter, a linter and a type checker,… — no linter config: node(eslint)
 - [ ] 8.2 Pre-commit hooks (prek / pre-commit, or lint-staged for Node)… — no pre-commit hooks
-- [ ] 8.3 Tests run in CI on every push — no CI
+- [x] 8.3 Tests run in CI on every push — tests run in CI
 - [?] 8.4 Tests that need external services are marked and run in a… — check by hand
 - [?] 8.5 Type checking runs in strict mode for new code — check by hand
 - [?] 9.1 Stages run in this order — check by hand
-- [-] 9.2 Workflows declare least-privilege permissions — no workflows
-- [-] 9.3 actions/checkout uses persist-credentials — no workflows
+- [x] 9.2 Workflows declare least-privilege permissions — permissions + timeouts everywhere
+- [x] 9.3 actions/checkout uses persist-credentials — checkout never keeps credentials
 - [-] 9.4 Deploys to one environment never overlap — no deploy workflow
 - [?] 9.5 Production deploys only from a release tag or the production… — check by hand
 - [ ] 9.6 A rollback workflow (or one documented command) returns… — no rollback workflow or runbook
-- [ ] 9.7 Installs in CI and images are frozen to the lockfile (uv sync… — CI installs aren't frozen to the lockfile
+- [x] 9.7 Installs in CI and images are frozen to the lockfile (uv sync… — frozen installs
 - [?] 9.8 An artifact or image is built once and promoted between… — check by hand
 - [x] 9.9 Workflows that run code from pull requests never receive… — no pull_request_target
 - [?] 9.10 Pipelines start from the templates in development-standard/ci/… — check by hand
@@ -263,4 +263,3 @@ If the user has the editor open (`artifex serve`), CLI edits appear there live.
 - [?] 22.27 Pull requests may get a preview deployment that uses… — check by hand
 - [?] 22.28 Workers is the wrong choice for work needing more than 128 MB… — check by hand
 - [-] (org) rules — met once for the company: development-standard/soc2/ORG-CONTROLS.md
-- Open risks (private register, development-standard/soc2/RISK-REGISTER.md; details: compliance-check.sh check): R-IMG-01 (High, due 2027-01-04), R-IMG-02 (High, due 2027-01-04), R-IMG-03 (Low, due 2027-06-03), R-IMG-04 (Medium, due 2027-03-05)

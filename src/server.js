@@ -45,6 +45,26 @@ function stateJson(dir) {
 }
 
 const PROJECT_NAME = /^[\w][\w .-]{0,79}$/;
+const LOOPBACK = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
+
+// Only this machine's own pages and tools may drive the editor. Without this, any website open in the browser
+// could POST to 127.0.0.1:<port> (CSRF), or rebind its own DNS name to 127.0.0.1 and read the replies.
+//  - Host must be a loopback name with our port (DNS rebinding sends the attacker's host name). Skipped only when
+//    the server was deliberately bound to a non-loopback address, whose name we can't know.
+//  - A browser request that says it comes from another site (Sec-Fetch-Site, or an Origin that isn't us) is refused.
+//    curl, scripts and agents send neither header and keep working.
+export function rejectForeignRequest(req, { host, port }) {
+  const allowed = new Set([`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`]);
+  if (LOOPBACK.has(host) && !allowed.has((req.headers.host || '').toLowerCase())) return 'host';
+  const site = req.headers['sec-fetch-site'];
+  if (site && site !== 'same-origin' && site !== 'none') return 'cross-site';
+  const origin = req.headers.origin;
+  if (origin !== undefined) {
+    let o; try { o = new URL(origin).host.toLowerCase(); } catch { return 'origin'; }
+    if (!allowed.has(o) && (LOOPBACK.has(host) || o !== (req.headers.host || '').toLowerCase())) return 'origin';
+  }
+  return null;
+}
 
 export function serve(startDir, { port = 4747, host = '127.0.0.1', root = path.dirname(path.resolve(startDir)) } = {}) {
   root = path.resolve(root);
@@ -73,6 +93,8 @@ export function serve(startDir, { port = 4747, host = '127.0.0.1', root = path.d
   }).sort((a, b) => b.modified.localeCompare(a.modified));
 
   const server = http.createServer(async (req, res) => {
+    const why = rejectForeignRequest(req, { host, port: server.address().port });
+    if (why) return send(res, 403, { error: `refused: request from another site (${why})` });
     const url = new URL(req.url, 'http://x');
     const p = url.pathname;
     try {
